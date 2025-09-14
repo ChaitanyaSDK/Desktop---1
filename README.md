@@ -1,4 +1,4 @@
-# Desktop - 1
+# My Test Project 1
 
 A responsive web implementation of a Figma design featuring a modern landing page with smooth animations and exact design matching.
 
