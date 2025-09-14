@@ -1,5 +1,5 @@
 {
-  "name": "my-test-project-1",
+  "name": "desktop-1",
   "version": "1.0.0",
   "description": "A Figma design implementation with responsive layout, animations, and exact design matching",
   "main": "index.html",
@@ -25,12 +25,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ChaitanyaSDK/my-test-project-1.git"
+    "url": "https://github.com/ChaitanyaSDK/desktop-1.git"
   },
   "bugs": {
-    "url": "https://github.com/ChaitanyaSDK/my-test-project-1/issues"
+    "url": "https://github.com/ChaitanyaSDK/desktop-1/issues"
   },
-  "homepage": "https://github.com/ChaitanyaSDK/my-test-project-1#readme",
+  "homepage": "https://github.com/ChaitanyaSDK/desktop-1#readme",
   "engines": {
     "node": ">=14.0.0"
   }
