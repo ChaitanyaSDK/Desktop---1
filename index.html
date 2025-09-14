@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Four Fantastic Minds</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Italiana&family=Jacques+Francois&family=Joti+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Background Image -->
+        <div class="background-image"></div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Top Title -->
+            <h1 class="main-title">Four Fantastic Minds</h1>
+            
+            <!-- Center Subtitle -->
+            <h2 class="subtitle">...a test website</h2>
+            
+            <!-- Button -->
+            <div class="button-container">
+                <button class="enter-button">Click here to enter</button>
+            </div>
+            
+            <!-- Bottom Names -->
+            <div class="names">
+                <h3 class="names-text">Darshak<br>Nirab<br>Kruparth<br>Chaitanya</h3>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add smooth page transitions and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            const enterButton = document.querySelector('.enter-button');
+            
+            // Add click animation to button
+            enterButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                // Remove ripple after animation
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+                
+                // Add page transition effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                    // Here you would typically navigate to the next page
+                    console.log('Navigating to next page...');
+                }, 150);
+            });
+            
+            // Add hover effects for better UX
+            enterButton.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px) scale(1.02)';
+            });
+            
+            enterButton.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Jacques Francois', serif;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+/* Container - matches Figma frame dimensions */
+.container {
+    width: 1440px;
+    height: 1024px;
+    position: relative;
+    background-color: #FFFFFF;
+    margin: 0 auto;
+    overflow: visible;
+    min-width: 1440px;
+    min-height: 1024px;
+}
+
+/* Background Image - positioned exactly as in Figma */
+.background-image {
+    position: absolute;
+    left: -146px;
+    top: 0;
+    width: 1661px;
+    height: 1015px;
+    background-image: url('./images/background-image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+/* Main content container */
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+/* Main title - "Four Fantastic Minds" */
+.main-title {
+    position: absolute;
+    left: 31px;
+    top: 166px;
+    width: 506px;
+    height: 66px;
+    font-family: 'Jacques Francois', serif;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1.31884765625em;
+    color: #FFFFFF;
+    text-align: left;
+    z-index: 10;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    display: block;
+}
+
+/* Subtitle - "...a test website" */
+.subtitle {
+    position: absolute;
+    left: 394px;
+    top: 227px;
+    width: 204px;
+    height: 52px;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.3em;
+    color: #FFFFFF;
+    text-align: left;
+    z-index: 10;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    display: block;
+}
+
+/* Button container */
+.button-container {
+    position: absolute;
+    left: 95px;
+    top: 439px;
+    width: 423px;
+    height: 116px;
+    z-index: 10;
+}
+
+/* Enter button */
+.enter-button {
+    width: 100%;
+    height: 100%;
+    background-color: #C51E1E;
+    border: 1px solid #F03D3D;
+    border-radius: 100px;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    opacity: 0.4;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-family: 'Joti One', cursive;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.334000015258789em;
+    color: #FFFFFF;
+    text-align: center;
+    outline: none;
+}
+
+.enter-button:hover {
+    opacity: 0.6;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 8px 0px rgba(0, 0, 0, 0.35);
+}
+
+.enter-button:active {
+    transform: translateY(0);
+    box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+/* Names section - "Darshak Nirab Kruparth Chaitanya" */
+.names {
+    position: absolute;
+    left: 31px;
+    top: 755px;
+    width: 212px;
+    height: 236px;
+    z-index: 10;
+}
+
+.names-text {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1.1779999542236328em;
+    color: #FFFFFF;
+    text-align: left;
+    white-space: pre-line;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1440px) {
+    .container {
+        width: 1440px;
+        height: 1024px;
+        transform: scale(calc(100vw / 1440));
+        transform-origin: top left;
+        overflow: visible;
+    }
+    
+    body {
+        overflow-x: auto;
+        overflow-y: auto;
+        min-width: 1440px;
+        min-height: 1024px;
+    }
+}
+
+/* Ensure the design maintains aspect ratio on very small screens */
+@media (max-width: 768px) {
+    .container {
+        transform: scale(calc(100vw / 1440));
+        transform-origin: top left;
+    }
+    
+    body {
+        min-width: 1440px;
+        min-height: 1024px;
+    }
+}
+
+/* For very small screens, allow horizontal scroll */
+@media (max-width: 480px) {
+    .container {
+        transform: scale(0.8);
+        transform-origin: top left;
+    }
+}
+
+/* Add smooth animations for page load */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply animations to elements */
+.main-title {
+    animation: slideInFromLeft 1s ease-out 0.2s both;
+}
+
+.subtitle {
+    animation: fadeIn 1s ease-out 0.6s both;
+}
+
+.button-container {
+    animation: fadeIn 1s ease-out 1s both;
+}
+
+.names {
+    animation: slideInFromBottom 1s ease-out 1.4s both;
+}
+
+.background-image {
+    animation: fadeIn 1.5s ease-out 0s both;
+}
+
+/* Ripple effect for button */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Ensure proper text rendering */
+.main-title,
+.subtitle,
+.names-text,
+.enter-button {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Fix any potential layout shifts */
+.container {
+    will-change: transform;
+}
+
+/* Ensure button maintains proper aspect ratio */
+.enter-button {
+    min-height: 116px;
+    white-space: nowrap;
+}
+
+/* Ensure all text elements are properly visible */
+.main-title,
+.subtitle,
+.names-text {
+    visibility: visible;
+    opacity: 1;
+}
